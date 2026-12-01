@@ -30,32 +30,38 @@ document.addEventListener('DOMContentLoaded', () => {
         terminalHistory.insertBefore(outputDiv, inputLineContainer);
     }
 
-     async function fetchAndDisplayFile(filename) {
-        let targetFile = filename;
-        if (!targetFile.endsWith('.txt')) {
-            targetFile += '.txt';
-        }
-
-        const filePath = `./poetry/${targetFile}`;
-
-        try {
-            const response = await fetch(filePath);
-
-            if (!response.ok) {
-                if (response.status === 404) {
-                    throw new Error(`"${filename}" is not poetry.`);
-                } else {
-                    throw new Error(`Blind. ${response.status}.`);
-                }
-            }
-
-            const content = await response.text();
-            printOutput(escapeHtml(content));
-        } catch (error) {
-            printOutput(`Error: ${error.message}`, 'error-msg');
-        }
+    async function fetchAndDisplayFile(filename) {
+    let targetFile = filename;
+    if (!targetFile.endsWith('.txt')) {
+        targetFile += '.txt';
     }
 
+    const filePath = `./poetry/${targetFile}`;
+
+    try {
+        const response = await fetch(filePath);
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error(`"${filename}" is not poetry.`);
+            } else {
+                throw new Error(`Blind. ${response.status}.`);
+            }
+        }
+
+        const content = await response.text();
+        
+        const title = targetFile.replace(/\.txt$/i, '');
+        const dashes = '-'.repeat(title.length);
+
+        const formattedPoem = `<strong>${escapeHtml(title)}</strong>\n${dashes}\n${escapeHtml(content)}`;
+        
+        printOutput(formattedPoem, 'poem-output');
+    } catch (error) {
+        printOutput(`Error: ${error.message}`, 'error-msg');
+    }
+}
+    
     // Basic HTML escaping helper
     function escapeHtml(string) {
         return string
