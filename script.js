@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const title = targetFile.replace(/\.txt$/i, '');
         const dashes = '-'.repeat(title.length);
 
-        const formattedPoem = `<strong>${escapeHtml(title)}</strong>\n${dashes}\n${escapeHtml(content)}`;
+        const formattedPoem = `<strong><em>${escapeHtml(title)}</strong></em>\n${dashes}\n${escapeHtml(content)}`;
         
         printOutput(formattedPoem, 'poem-output');
     } catch (error) {
